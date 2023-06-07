@@ -1,6 +1,6 @@
 ## Description de l'API
 
-L'API que nous avons créée avec FastAPI interagit avec une base de données PostgreSQL. Elle permet d'effectuer des requêtes pour récupérer des informations suivantes:
+L'API que nous avons crée avec FastAPI interagit avec une base de données PostgreSQL. Elle permet d'effectuer des requêtes pour récupérer des informations suivantes:
 
 1. **Servers**
     - `Hostname`
@@ -30,6 +30,7 @@ L'API que nous avons créée avec FastAPI interagit avec une base de données Po
 - **pydantic.BaseModel** : définir des modèles de données structurés.
 
 **Ces importations sont essentielles pour le bon fonctionnement de l'API.**
+
 ## Comment se connecter à la base de données
 
 La classe `Database` est utilisée pour gérer la connexion à la base de données PostgreSQL. Voici comment cela fonctionne :
@@ -79,14 +80,14 @@ Pour définir une route dans FastAPI, utilisez le décorateur `@app.get` suivi d
 def get_servers():
     # Code de gestion de la requête
 ```
-Ici, la route `/servers` est définie pour la méthode HTTP GET et elle appelle la fonction get_servers() pour traiter la requête.
-en en utilisant ce endpoint, l'API va aller chercher dans la base de donnée "Infrastructure", toutes les données de la table "servers"
+Ici, la route `/servers` est définie pour la méthode `HTTP GET` et elle appelle la fonction get_servers() pour traiter la requête.
+En utilisant ce endpoint, l'API va aller chercher dans la base de donnée "Infrastructure", toutes les données de la table "servers"
 
 
 
 ## Exemple concret de l'utilisation de l'API
 
-Analysons ensemble les endpoint suivants:
+Analysons ensemble les endpoints suivants:
 
 ```python
 @app.get("/servers", response_model=List[Server])
@@ -157,46 +158,19 @@ Hostname, IP, Region, Uptodate, Os
 ```
 La réponse de l'API sera une liste d'objets représentant chaque serveur avec leurs informations correspondantes :
 
-**Objet 1 :**
-- Hostname: vm_aws_501
-- IP: 192.168.10.167
-- Region: eu-west-2
-- Uptodate: 2023-05-24
-- Os: CentOS8
-
-**Objet 2 :**
-- Hostname: vm_aws_685
-- IP: 192.168.10.150
-- Region: eu-west-3
-- Uptodate: 2023-05-23
-- Os: RHEL7
-
-**Objet 3 :**
-- Hostname: vm_aws_82
-- IP: 192.168.10.183
-- Region: eu-west-2
-- Uptodate: 2023-05-23
-- Os: Windows_server_2012
-
-**Objet 4 :**
-- Hostname: vm_aws_691
-- IP: 192.168.10.76
-- Region: eu-west-2
-- Uptodate: 2023-05-29
-- Os: RHEL7
-
-**Objet 5 :**
-- Hostname: vm_aws_636
-- IP: 192.168.10.173
-- Region: eu-south-1
-- Uptodate: 2023-05-26
-- Os: SUSE12
+|Objet|Hostname|IP|Region|UpToDate|OS|
+|-----|--------|--|------|--------|--|
+|1|`vm_aws_501`|`192.168.10.167`|`eu-west-2`|`2023-05-24`|`CentOS8`|
+|2|`vm_aws_685`|`192.168.10.150`|`eu-west-3`|`2023-05-23`|`RHEL7`|
+|3|`vm_aws_82`|`192.168.10.183`|`eu-west-2`|`2023-05-23`|`Windows_server_2012`|
+|4|`vm_aws_691`|`192.168.10.76`|`eu-west-2`|`2023-05-29`|`RHEL7`|
+|5|`vm_aws_636`|`192.168.10.173`|`eu-south-1`|`2023-05-26`|`SUSE12`|
 
 Chaque objet représente un serveur avec ses propriétés, telles que le nom d'hôte, l'adresse IP, la région, la date de mise à jour et le système d'exploitation.
 
 ### Route GET /servers/hostname
 
-Si vous appelez la route GET /servers/hostname avec les mêmes données dans la base de données, la réponse de l'API sera une liste des noms d'hôte de tous les serveurs disponibles :
+Si vous appelez la route `GET /servers/hostname` avec les mêmes données dans la base de données, la réponse de l'API sera une liste des noms d'hôte de tous les serveurs disponibles :
 
 - vm_aws_501
 - vm_aws_685
@@ -204,7 +178,7 @@ Si vous appelez la route GET /servers/hostname avec les mêmes données dans la 
 - vm_aws_691
 - vm_aws_636
 
-La route GET /servers/hostname renvoie uniquement les noms d'hôte des serveurs, sans les autres propriétés.
+La route `GET /servers/hostname` renvoie uniquement le nom des hôtes des serveurs, sans les autres propriétés.
 
 C'est ainsi que l'API vous fournira les informations demandées en fonction des routes appelée (databases, containers....)
 Vous avez donc la possibilité d'effectuer une requête sur la totalité des serveurs et de leurs propriétés, ou bien de ciblé vos recherche sur une propriété spécifique.
@@ -213,8 +187,7 @@ Vous avez donc la possibilité d'effectuer une requête sur la totalité des ser
 
 Par exemple, vous pourriez parfaitement demander:
 
--La totalité des serveurs, avec leurs propriétés (route /servers)
+* La totalité des serveurs, avec leurs propriétés (route /servers)
 
-
--La totalité des IP qui appartiennent à des serveurs (route /servers/IP)
+* La totalité des IP qui appartiennent à des serveurs (route /servers/IP)
 
