@@ -40,7 +40,7 @@ La classe `Database` est utilisée pour gérer la connexion à la base de donné
     db = Database(
         dbname="infrastructure",
         user="postgres",
-        password="example", 
+        password="MyPassword", 
         host="postgres",
         port="1324" 
     )
