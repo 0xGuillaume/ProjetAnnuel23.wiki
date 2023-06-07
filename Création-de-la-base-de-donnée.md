@@ -3,7 +3,7 @@
 Ce script SQL permet de créer la base de données "Infrastructure" sur PostgreSQL. Cette base de données est destinée à stocker des informations concernant les serveurs, les conteneurs et les bases de données utilisés dans un environnement d'infrastructure.
 Il y aura donc 3 tables, faites de cette façon :
 
-
+<div style="display: flex;">
 
 | Servers       |
 |---------------|
@@ -27,6 +27,7 @@ Il y aura donc 3 tables, faites de cette façon :
 |Engine|
 |Size|
 |Uptodate |
+</div>
 
 ## Explication concrète 
 
