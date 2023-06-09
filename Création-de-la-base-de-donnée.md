@@ -1,6 +1,6 @@
 # Création de la base de données "Infrastructure"
 
-Ce script SQL permet de créer la base de données "Infrastructure" sur PostgreSQL. Cette base de données est destinée à stocker des informations concernant les serveurs, les conteneurs et les bases de données utilisés dans un environnement d'infrastructure.
+Ce script SQL permet de créer la base de données "Infrastructure" sur PostgreSQL. (Disponible  [**ICI**](https://github.com/0xGuillaume/ProjetAnnuel23/blob/10-new-dataset/containers/sql/db_tables.sql)) Cette base de données est destinée à stocker des informations concernant les serveurs, les conteneurs et les bases de données utilisés dans un environnement d'infrastructure.
 Il y aura donc 3 tables, faites de cette façon :
 
 <br/><br/>
@@ -35,6 +35,7 @@ Afin d'être plus précis, voici comment nous avons pensés notre script, et voi
 La base de données comprend les tables suivantes :
 
 ### Table "servers"
+![image](https://github.com/0xGuillaume/ProjetAnnuel23/assets/102509252/327d6a55-74f5-404f-b093-c01ba5946a00)
 
 Cette table stocke les informations sur des serveurs utilisés dans l'infrastructure. 
 
@@ -45,6 +46,7 @@ Cette table stocke les informations sur des serveurs utilisés dans l'infrastruc
 - `os` : le système d'exploitation du serveur (type : character varying(50)).
 
 ### Table "containers"
+![image](https://github.com/0xGuillaume/ProjetAnnuel23/assets/102509252/4f500172-fa05-4bdb-933c-d51a30f5298b)
 
 Cette table stocke des informations sur les conteneurs utilisés dans l'infrastructure.
 
@@ -55,6 +57,7 @@ Cette table stocke des informations sur les conteneurs utilisés dans l'infrastr
 - `image` : l'image du conteneur (type : character varying(255)).
 
 ### Table "databases"
+![image](https://github.com/0xGuillaume/ProjetAnnuel23/assets/102509252/2ece8bd3-361b-44a8-a9be-00ee19154139)
 
 Cette table stocke des informations sur les bases de données utilisées dans l'infrastructure.
 
