@@ -61,5 +61,31 @@ COPY ./app /code/app
 
 CMD uvicorn app.main:app --host 0.0.0.0 --port 80
 ```
+## Organisation 
 
+Certains de nos services s'appuient sur des dossiers/fichiers de ce `repository` comme suit.
 
+```bash
+.
+├── api                            # Image personnalisée et script Python.
+├── grafana                        # Dashboards personnalisées Grafana.
+├── prometheus                     # Fichiers de configuration prometheus.
+├── sql                            # Script de création de la base de données PostgreSQL.
+├── statics                        # Fichier statics HTML des NginX.
+├── docker-compose.yml             # Orchestration des containers via Docker Compose.
+└── README.md                      # Readme.
+```
+
+## Exécution
+
+Pour lancer tous nos containers, on utilise la commande `docker-compose`.
+
+```bash
+$ cd containers                # Change de répertoire de travail.
+
+$ docker-compose up .          # Lance notre docker-compose.
+
+$ docker images                # Liste les images téléchargées.
+
+$ docker ps                    # Liste les containers qui tournent.
+```
